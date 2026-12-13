@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GraphPathFinder.Core/GraphPathFinder.Core.csproj" />
+    <EmbeddedResource Include="../../examples/roads.txt" LogicalName="GraphPathFinder.Roads.txt" />
+  </ItemGroup>
+</Project>

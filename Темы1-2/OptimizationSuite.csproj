@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Тема1/src/Replacement/Replacement.csproj" />
+    <ProjectReference Include="../Тема2/src/GraphPathFinder/GraphPathFinder.csproj" />
+  </ItemGroup>
+</Project>

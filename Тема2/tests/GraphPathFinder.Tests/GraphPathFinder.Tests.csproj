@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/GraphPathFinder.Core/GraphPathFinder.Core.csproj" />
+    <None Include="../../examples/roads.txt" Link="roads.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
