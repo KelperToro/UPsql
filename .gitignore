@@ -1,0 +1,16 @@
+.vs/
+.idea/
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.user
+*.suo
+*.log
+*.mdf
+*.ldf
+*.bak
+*.tmp
+*.pfx
+.env
+users.json
+results.json
