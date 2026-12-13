@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MyComponents/MyComponents.csproj" />
+    <ProjectReference Include="../../src/ReadingRoom/ReadingRoom.csproj" />
+  </ItemGroup>
+</Project>
