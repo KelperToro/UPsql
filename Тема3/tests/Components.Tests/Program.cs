@@ -8,6 +8,19 @@ using ReadingRoom;
 
 internal static class Program
 {
+    private sealed class TestForm : ReadingForm
+    {
+        internal TestForm(Logger journal) : base(journal)
+        {
+            ShowInTaskbar = false;
+            Opacity = 0;
+            StartPosition = FormStartPosition.Manual;
+            Location = new System.Drawing.Point(SystemInformation.VirtualScreen.Right + 100, 0);
+        }
+
+        protected override bool ShowWithoutActivation => true;
+    }
+
     private static void Check(bool success, string scenario)
     {
         if (!success) throw new Exception(scenario);
@@ -25,6 +38,7 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
         Check(typeof(Logger).Assembly.GetName().Version == new Version(1, 0, 0, 0), "Версия");
         Check(!Validator.IsNonEmpty(null) && !Validator.IsNonEmpty("  ") && Validator.IsNonEmpty(" А"), "Текст");
         foreach (var input in new[] { "1", "1000", " 456 " }) Check(Validator.IsIntInRange(input, 1, 1000), input);
@@ -41,11 +55,8 @@ internal static class Program
         {
             var log = new Logger(path);
             Check(log.Error("Тест\nзаписи"), "Файл журнала");
-            using (var form = new ReadingForm(log))
+            using (var form = new TestForm(log))
             {
-                form.ShowInTaskbar = false;
-                form.StartPosition = FormStartPosition.Manual;
-                form.Location = new System.Drawing.Point(-2500, -2500);
                 form.Show();
                 var fields = Find<LabeledTextBox>(form).ToArray();
                 var chart = Find<SimpleBarChart>(form).Single();

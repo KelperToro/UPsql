@@ -7,7 +7,7 @@ using MyComponents;
 
 namespace ReadingRoom
 {
-    public sealed class ReadingForm : Form
+    public class ReadingForm : Form
     {
         private readonly LabeledTextBox section = new LabeledTextBox {
             Caption = "Раздел библиотеки", Text = "Поэзия", Dock = DockStyle.Fill,
