@@ -64,26 +64,33 @@ ORDER BY Title;"
             return new List<Question>
             {
                 Create(Basics, "Какой цикл подходит для действия, которое нужно выполнить минимум один раз?",
+                    "В do-while условие проверяется после тела цикла. Даже если оно сразу ложно, первый проход уже выполнен.",
                     new[] { "foreach", "do-while", "while", "for" }, 1),
                 Create(Basics, "Какие из этих типов являются значимыми?",
+                    "При присваивании int и bool копируется само значение. Переменные типов string и object хранят ссылки.",
                     new[] { "object", "int", "string", "bool" }, 1, 3),
                 Create(Collections, "Какое свойство массива возвращает его длину?",
+                    "У массива из пяти элементов Length равно 5. Индексы такого массива начинаются с 0 и заканчиваются на 4.",
                     new[] { "Count", "Length", "Keys", "Capacity" }, 1),
                 Create(Collections, "Какая коллекция хранит число мест по коду аудитории?",
+                    "В словаре ключом служит строка с кодом аудитории, а значением — целое число мест. Для поиска подойдёт TryGetValue.",
                     new[] { "List<int>", "int[]", "Dictionary<string, int>", "Queue<int>" }, 2),
                 Create(Databases, "С какой команды начинается запрос на чтение списка доступных книг?",
+                    "SELECT выбирает столбцы. Условие WHERE AvailableCopies > 0 оставляет только книги с доступными экземплярами.",
                     new[] { "INSERT", "DELETE", "UPDATE", "SELECT" }, 3),
                 Create(Databases, "Что гарантирует первичный ключ для строк одной таблицы?",
+                    "Первичный ключ однозначно определяет строку. Для упорядоченного вывода в запросе указывают ORDER BY.",
                     new[] { "Шифрование данных", "Сортировку строк", "Уникальность записи", "Одинаковую длину строк" }, 2)
             };
         }
 
-        private static Question Create(string topic, string text, string[] options, params int[] correct)
+        private static Question Create(string topic, string text, string explanation, string[] options, params int[] correct)
         {
             return new Question
             {
                 Topic = topic,
                 Text = text,
+                Explanation = explanation,
                 Options = new List<string>(options),
                 Correct = new List<int>(correct),
                 Multiple = correct.Length > 1

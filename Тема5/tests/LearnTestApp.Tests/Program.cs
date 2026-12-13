@@ -24,6 +24,7 @@ namespace LearnTestApp.Tests
                 ("Стартовый материал и банк", StarterFiles),
                 ("Контрольный тест по C#: 100%", BasicsFullScore),
                 ("Контрольный тест по БД: 50%", DatabasesHalfScore),
+                ("Разбор после завершения и совместимость со старым банком", AnswerReview),
                 ("Пустой банк и общий банк", EmptyAndGeneralBank),
                 ("Все ответы неверны: 0%, попытка сохранена", AllWrong),
                 ("Подтверждение пустых ответов", EmptyAnswers),
@@ -95,6 +96,24 @@ namespace LearnTestApp.Tests
             TestResult result = Finish(test);
             Equal(1, result.CorrectCount);
             Equal(50m, result.Percent());
+        }
+
+        private static void AnswerReview(TestProfile profile)
+        {
+            QuizSession test = profile.Store.CreateQuiz(Databases);
+            Select(test, "SELECT");
+            Throws<InvalidOperationException>(() => test.Review());
+            Select(test, "Сортировку строк");
+            string review = test.Review();
+            Check(review.Contains("Верно — SELECT") && review.Contains("Сортировку строк"));
+            Check(review.Contains("Уникальность записи") && review.Contains("ORDER BY"));
+            profile.Store.AddResult(Finish(test));
+            Check(!File.ReadAllText(profile.File("results.json")).Contains("ORDER BY"));
+            File.WriteAllText(profile.File("questions.json"),
+                "[{\"Text\":\"Пример\",\"Options\":[\"Да\",\"Нет\"],\"Correct\":[0]}]");
+            var old = profile.Store.CreateQuiz(Basics);
+            Check(old.TryAnswer(Array.Empty<int>(), allowEmpty: true));
+            Check(old.Review().Contains("Ответ пропущен") && old.Review().Contains("Правильный ответ — Да"));
         }
 
         private static void EmptyAndGeneralBank(TestProfile profile)

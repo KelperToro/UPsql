@@ -198,10 +198,8 @@ namespace LearnTestApp
             {
                 _storage.AddResult(_pendingResult);
                 _saved = true;
-                MessageBox.Show(this,
-                    $"Верных ответов: {_pendingResult.CorrectCount} из {_pendingResult.Total}\n" +
-                    $"Результат: {_pendingResult.Percent():0.#}%\nВремя: {Theme.Duration(_stopwatch.Elapsed)}",
-                    "Тест завершён", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                using (var review = new ReviewForm(_pendingResult, _session.Review()))
+                    review.ShowDialog(this);
                 DialogResult = DialogResult.OK;
             }
             catch (StorageException error)

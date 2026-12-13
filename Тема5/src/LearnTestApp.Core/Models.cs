@@ -19,6 +19,8 @@ namespace LearnTestApp.Core
     {
         public string Topic { get; set; }
         public string Text { get; set; }
+        // Старые файлы вопросов можно читать без пояснений.
+        public string Explanation { get; set; }
         public List<string> Options { get; set; }
         public List<int> Correct { get; set; }
         public bool Multiple { get; set; }

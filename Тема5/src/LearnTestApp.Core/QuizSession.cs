@@ -7,6 +7,7 @@ namespace LearnTestApp.Core
     public sealed class QuizSession
     {
         private readonly List<Question> _questions;
+        private readonly List<string> _review = new List<string>();
         private readonly string _attemptId = Guid.NewGuid().ToString("D");
         private int _correct;
 
@@ -37,11 +38,28 @@ namespace LearnTestApp.Core
                 || selection.Any(index => index < 0 || index >= question.Options.Count))
                 throw new ArgumentException("Недопустимый вариант ответа.", nameof(options));
 
-            if (selection.SetEquals(question.Correct))
+            bool right = selection.SetEquals(question.Correct);
+            if (right)
                 _correct++;
 
+            string given = selection.Count == 0 ? "Ответ пропущен" :
+                string.Join(", ", selection.OrderBy(i => i).Select(i => question.Options[i]));
+            string expected = string.Join(", ", question.Correct.Select(i => question.Options[i]));
+            string note = $"{Answered + 1}. {question.Text}\r\n" +
+                (right ? "Верно — " + given : $"Ваш ответ — {given}\r\nПравильный ответ — {expected}");
+            if (!string.IsNullOrWhiteSpace(question.Explanation))
+                note += "\r\n" + question.Explanation;
+            _review.Add(note);
             Answered++;
             return true;
+        }
+
+        /// <summary>Пояснения доступны после последнего вопроса и не записываются в общую историю.</summary>
+        public string Review()
+        {
+            if (Count == 0 || Answered != Count)
+                throw new InvalidOperationException("Сначала завершите тест.");
+            return string.Join("\r\n\r\n", _review);
         }
 
         public TestResult BuildResult(string login, TimeSpan duration, DateTime finishedAt)
